@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: buildlab-v01-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: buildlab
+      POSTGRES_USER: buildlab
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in infra/.env}
+    ports:
+      - "5433:5432"
+    volumes:
+      - buildlab_v01_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U buildlab -d buildlab"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  buildlab_v01_pgdata:
+    name: buildlab_v01_pgdata

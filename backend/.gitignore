@@ -1,0 +1,21 @@
+.env
+.env.*
+!.env.example
+
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+*.db
+*.sqlite
+*.sqlite3
+.DS_Store
+
+# Local-only account and integration scripts
+reset_student_password.py
+test_admin_access.py
+test_student_auth.py
